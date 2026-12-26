@@ -1,6 +1,4 @@
-# Version 0.2.0 of the framework needs Node for a build, also when Bun starts it.
-FROM node:24-alpine AS build
-COPY --from=oven/bun:1.3.12-alpine /usr/local/bin/bun /usr/local/bin/
+FROM oven/bun:1.3.12-alpine AS build
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile

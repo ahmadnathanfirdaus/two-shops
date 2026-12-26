@@ -8,7 +8,7 @@ There is no server. Both shops are made up in your browser from a fixed seed: ab
 
 ## Run it
 
-You need [Bun](https://bun.sh) and Node 22.12 or newer.
+You need [Bun](https://bun.sh).
 
 ```bash
 bun install
