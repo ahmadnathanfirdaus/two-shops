@@ -8,7 +8,7 @@ There is no server. Both shops are made up in your browser from a fixed seed: ab
 
 ## Run it
 
-You need [Bun](https://bun.sh) or Node 22.12 and newer.
+You need [Bun](https://bun.sh) and Node 22.12 or newer.
 
 ```bash
 bun install
@@ -30,6 +30,8 @@ BASE=/two-shops/ bun run build
 ```
 
 After the first visit the app also starts without a connection.
+
+With Docker you need nothing else. `docker compose up --build` shows the app on http://localhost:8203, and `PORT=9000` in front of it takes another port. The image has about 32 MB.
 
 ## Where to look
 

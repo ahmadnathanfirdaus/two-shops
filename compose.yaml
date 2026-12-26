@@ -1,0 +1,5 @@
+services:
+  web:
+    build: .
+    image: two-shops
+    ports: ["127.0.0.1:${PORT:-8203}:8080"]
