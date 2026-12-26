@@ -2,6 +2,10 @@
 
 The back office of somebody who runs a coffee roastery and a plant nursery. It is a sample project for Compose UI, the design system of [compose-typescript](https://github.com/ahmadnathanfirdaus/compose-typescript).
 
+| Coffee | Plants |
+|---|---|
+| ![Sales of the coffee roastery, in blue](docs/pictures/coffee.webp) | ![Orders of the plant nursery, in green](docs/pictures/plants.webp) |
+
 Press "Plants" at the top. Every page changes its color, corners, and typeface, and no page knows about it. The look of a shop is one object in [`src/presentation/theme/shop-theme.ts`](src/presentation/theme/shop-theme.ts).
 
 There is no server. Both shops are made up in your browser from a fixed seed: about 9,700 orders over two years, with quiet Mondays, busy springs, and a rush before the holidays. What you change stays on your device, and "Start over" in the settings forgets it.
