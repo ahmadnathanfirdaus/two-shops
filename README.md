@@ -70,3 +70,7 @@ src/
 To use a server of your own, write another `OrderRepository` and `ProductRepository`, for example with `createHttpClient()` from `compose-typescript/network`, and name them in `src/di/container.ts`. The pages stay as they are.
 
 All people, companies, and places are invented. The pictures of the products are drawn in `src/data/seed/pictures.ts`. The headings of the roastery are set in [Sofia Sans](https://github.com/lettersoup/Sofia-Sans), which is under the SIL Open Font License.
+
+## License
+
+Copyright 2026 Ahmad Nathan Firdaus. The code, texts, and pictures are under the [Apache License 2.0](LICENSE), so you may use parts of them in projects of your own. The typeface Sofia Sans has its own license, as said above.
