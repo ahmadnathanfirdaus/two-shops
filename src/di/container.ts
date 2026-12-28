@@ -7,6 +7,7 @@ import { createDeviceClock } from "../data/device-clock.ts";
 import { createStoredSettings } from "../data/stored-settings.ts";
 import { createStoredViews } from "../data/stored-views.ts";
 import type { Clock, Demo, OrderRepository, ProductRepository, ViewStore } from "../domain/repositories.ts";
+import { SHOP_IDS } from "../domain/shop.ts";
 import { AppModel } from "../presentation/app-model.ts";
 
 export interface Container {
@@ -22,7 +23,7 @@ const build = (): Container => {
   const clock = createDeviceClock();
   const network = new DemoNetwork();
   const shops = new DemoShops(createStoredChanges("two-shops"), clock);
-  const views = createStoredViews(localStorage);
+  const views = createStoredViews(SHOP_IDS.map((shop) => `orders-${shop}`));
   const demo: Demo = {
     failNext: () => network.failNext(),
     willFail: () => network.willFail,
@@ -34,7 +35,7 @@ const build = (): Container => {
   };
   return {
     clock, demo, views, orders: createDemoOrders(shops, network, clock), products: createDemoProducts(shops, network),
-    app: new AppModel(createStoredSettings(localStorage), demo),
+    app: new AppModel(createStoredSettings(), demo),
   };
 };
 

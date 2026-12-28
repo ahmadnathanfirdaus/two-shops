@@ -6,7 +6,7 @@
       "name": "two-shops",
       "dependencies": {
         "@fontsource-variable/sofia-sans": "^5.2.0",
-        "compose-typescript": "^0.2.1",
+        "compose-typescript": "^0.3.0",
       },
       "devDependencies": {
         "happy-dom": "^21.0.4",
@@ -125,7 +125,7 @@
 
     "chai": ["chai@6.3.0", "", {}, "sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg=="],
 
-    "compose-typescript": ["compose-typescript@0.2.1", "", { "dependencies": { "magic-string": "^0.30.0", "qr": "0.7.2" }, "peerDependencies": { "vite": ">=8", "vitest": ">=5" }, "optionalPeers": ["vitest"], "bin": { "compose-typescript": "cli/index.js" } }, "sha512-og9BEFdqWx1wwpoIqWfpINN6CBPOJjLKRC3K/grDjrcDmQbjdvAI/Sw6ZNgB0/jc2gRGYkCHK/Ew9lQAuAJVkQ=="],
+    "compose-typescript": ["compose-typescript@0.3.0", "", { "dependencies": { "magic-string": "^0.30.0", "qr": "0.7.2" }, "peerDependencies": { "vite": ">=8", "vitest": ">=5" }, "optionalPeers": ["vitest"], "bin": { "compose-typescript": "cli/index.js" } }, "sha512-OYHIdiNfyn8tWssMsn/4zQMDC5Icrpme9SGEE0wK1fuPR11q+OwO6YnFhUZcNvt2ccL/gHtYsjIzIT1PnqjMpQ=="],
 
     "detect-libc": ["detect-libc@2.1.2", "", {}, "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="],
 

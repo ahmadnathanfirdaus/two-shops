@@ -1,19 +1,11 @@
-import { readSettings, type SettingsStore } from "../domain/settings.ts";
+import { storedStateOf } from "compose-typescript/storage";
+import { DEFAULT_SETTINGS, readSettings, type Settings, type SettingsStore } from "../domain/settings.ts";
 
-const KEY = "two-shops:settings";
-
-/** On this device only. Read before the first page is drawn, so nothing changes its look a moment later. */
-export const createStoredSettings = (storage: Storage): SettingsStore => ({
-  read: () => {
-    try {
-      return readSettings(JSON.parse(storage.getItem(KEY) ?? "null"));
-    } catch {
-      return readSettings(null);
-    }
-  },
-  write: (settings) => {
-    try {
-      storage.setItem(KEY, JSON.stringify(settings));
-    } catch { /* The choice still counts until the page is closed. */ }
-  },
-});
+/**
+ * On this device only. Read before the first page is drawn, so nothing changes its look a moment later. The app keeps a copy instead of
+ * following the state, because another tab may show the other shop, and must not take a form away that is not saved.
+ */
+export const createStoredSettings = (): SettingsStore => {
+  const stored = storedStateOf<Settings>("settings", DEFAULT_SETTINGS, { schema: readSettings, oldKey: "two-shops:settings" });
+  return { read: () => stored.value, write: (settings) => { stored.value = settings; } };
+};
