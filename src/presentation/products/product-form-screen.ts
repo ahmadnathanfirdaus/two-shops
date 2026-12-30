@@ -7,7 +7,8 @@ import { Icons } from "../shared/icons.ts";
 import { PageFrame } from "../shared/page-frame.ts";
 import type { ProductFormModel, ProductValues } from "./product-form-model.ts";
 
-/** Cutting out a picture takes a lot of code, and most visits do not need it. */
+/** Cutting out a picture and reading Markdown take code that most visits do not need. */
+const DescriptionPreview = lazyComposable(() => import("./description-preview.ts"));
 const PictureField = lazyComposable(() => import("./picture-field.ts"), { placeholder: () => Skeleton({ height: 140 }) });
 
 const twoFields = Modifier.fillMaxWidth().css({ display: "grid", gap: "16px", "grid-template-columns": "minmax(0, 1fr)", "align-items": "start" }).sm((m) => m.css({ "grid-template-columns": "minmax(0, 1fr) minmax(0, 1fr)" }));
@@ -22,7 +23,8 @@ const Fields = ({ form, places, tags }: { form: FormState<ProductValues>; places
         label: "Category", placeholder: "Choose one", options: places, optionId: (p) => p.id, optionLabel: (p) => p.name, optionGroup: (p) => p.above.at(-1) ?? "Others", ...form.field("categoryId"),
       });
     });
-    TextArea({ label: "Description", placeholder: "What it is, where it is from, what it goes with", rows: 3, autoGrow: true, maxLength: 240, showCounter: true, ...form.field("description") });
+    TextArea({ label: "Description", placeholder: "What it is, where it is from, what it goes with", supportingText: "**bold**, and lines that begin with - for a list", rows: 3, autoGrow: true, maxLength: 600, showCounter: true, ...form.field("description") });
+    DescriptionPreview({ text: form.values.description });
     MultiSelect({ label: "Tags", placeholder: "Choose some", options: tags.map((tag) => ({ id: tag, label: tag })), supportingText: "People filter by them on the website.", ...form.field("tags") });
   });
   Card({ ...part }, () => {

@@ -41,7 +41,7 @@ export const CATALOGUE: Readonly<Record<ShopId, readonly CatalogueItem[]>> = {
     item("COF-104", "Antigua Bosque 250 g", "single", 1090, 6, "Filter, Espresso, Medium roast", "Washed, from Guatemala. Hazelnut and milk chocolate.", bag("#9a6a3f", "#3c2413")),
     item("COF-105", "Gayo Highland 250 g", "single", 1060, 5, "French press, Dark roast", "Wet-hulled, from Sumatra. Cedar, spice, and dark sugar.", bag("#4f6b4a", "#1f2f1e")),
     item("COF-106", "Cerrado Natural 1 kg", "single", 3150, 4, "Espresso, Medium roast", "Natural, from Brazil. Peanut brittle and cherry.", bag("#b9772f", "#4a2a0a")),
-    item("COF-111", "Breakwater Espresso 250 g", "blends", 950, 14, "Espresso, Medium roast", "The one in our own machine. Chocolate, almond, and a little fruit.", bag("#2c4fa3", "#e9edf6")),
+    item("COF-111", "Breakwater Espresso 250 g", "blends", 950, 14, "Espresso, Medium roast", "The one in our own machine. **Chocolate, almond**, and a little fruit.\n\n- 18 g in, 36 g out, in about 28 seconds\n- Best from ten days after roasting\n- Holds its own in milk", bag("#2c4fa3", "#e9edf6")),
     item("COF-112", "Breakwater Espresso 1 kg", "blends", 3300, 10, "Espresso, Medium roast", "The large bag, for offices and people who mean it.", bag("#2c4fa3", "#f2c14b")),
     item("COF-113", "Slack Water Blend 250 g", "blends", 980, 8, "Filter, French press, Medium roast", "Round and easy, for a large pot in the morning.", bag("#4b89a8", "#e8f1f4")),
     item("COF-114", "Night Watch 250 g", "blends", 960, 6, "Espresso, French press, Dark roast", "Roasted dark. Holds its own against milk.", bag("#2b2f38", "#c7ccd6")),

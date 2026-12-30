@@ -53,7 +53,7 @@ export class ProductFormModel extends ViewModel {
         categoryId: Rules.required("Choose where it belongs."),
         price: [Rules.required("What does it cost?"), (text) => (text && penceFrom(String(text)) === null ? "Write an amount, such as 12.50." : null), (text) => (penceFrom(String(text)) === 0 ? "Nothing is free here." : null)],
         stock: Rules.range({ min: 0, max: MAX_STOCK }, `Between 0 and ${MAX_STOCK}.`),
-        description: Rules.length({ max: 240 }, "At most 240 characters."),
+        description: Rules.length({ max: 600 }, "At most 600 characters."),
       },
       errorSummary: (errors) => (errors.length === 1 ? "One field needs another look." : `${errors.length} fields need another look.`),
       onSubmit: (values, { signal }) => this.save(values, signal),

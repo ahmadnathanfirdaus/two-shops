@@ -5,6 +5,7 @@ import type { TodayWork } from "../src/domain/today.ts";
 import { OrdersModel } from "../src/presentation/orders/orders-model.ts";
 import { OrdersScreen } from "../src/presentation/orders/orders-screen.ts";
 import { Words } from "../src/presentation/shared/words.ts";
+import DescriptionPreview from "../src/presentation/products/description-preview.ts";
 import { SignIn } from "../src/presentation/sign-in/sign-in.ts";
 import { ShopTheme } from "../src/presentation/theme/shop-theme.ts";
 import { TodayModel } from "../src/presentation/today/today-model.ts";
@@ -69,4 +70,12 @@ test("a shop inside of the other one sets everything again", () => {
     return scopes;
   };
   for (const scopes of [varsOf("coffee", "plants"), varsOf("plants", "coffee")]) expect(scopes[0]).toBe(scopes[1]);
+});
+
+test("the description shows how it will look, and nothing that is written in it runs", () => {
+  const { container, dispose } = renderWithRouter(() => DescriptionPreview({ text: "**Almond**\n\n- one\n- two\n\n<img src=x onerror=alert(1)> [shop](javascript:alert(1))" }));
+  expect(container.querySelector("strong")?.textContent).toBe("Almond");
+  expect(container.querySelectorAll("li")).toHaveLength(2);
+  expect([container.querySelector("img"), container.querySelector("a")]).toEqual([null, null]);
+  dispose();
 });
