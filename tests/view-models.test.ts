@@ -29,20 +29,20 @@ test("changing several orders shows at once, and can be undone", async () => {
   const { model, app, orders, open, statusOf } = await ordersModel();
   model.changes.setStatus(open, "packed");
   expect(open.map((order) => statusOf(order.number))).toEqual(["packed", "packed"]);
-  await vi.waitFor(() => expect(app.messages.current.value?.text).toBe("2 orders are now packed."));
-  app.messages.current.value!.action!.onClick();
+  await vi.waitFor(() => expect(app.messages.current?.text).toBe("2 orders are now packed."));
+  app.messages.current!.action!.onClick();
   await vi.waitFor(async () => expect((await orders.find(open[0].number, alive))?.status).toBe("new"));
   expect(statusOf(open[1].number)).toBe("new");
 });
 test("undoing on another page changes that page too", async () => {
   const { model, app, orders, clock, open } = await ordersModel();
   model.changes.setStatus([open[0]], "packed");
-  await vi.waitFor(() => expect(app.messages.current.value).not.toBeNull());
+  await vi.waitFor(() => expect(app.messages.current).not.toBeNull());
   model.clear();
   const next = keep(new OrdersModel({ shop: "coffee", views: noViews, orders, clock, app }));
   const status = () => dataOf(next.orders.value)?.find((order) => order.number === open[0].number)?.status;
   await vi.waitFor(() => expect(status()).toBe("packed"));
-  app.messages.current.value!.action!.onClick();
+  app.messages.current!.action!.onClick();
   expect(status()).toBe("new");
 });
 test("a change that was not saved goes back, and can be tried again", async () => {
@@ -51,8 +51,8 @@ test("a change that was not saved goes back, and can be tried again", async () =
   model.changes.setStatus([open[0]], nextStatus(open[0])!);
   expect(statusOf(open[0].number)).toBe("packed");
   await vi.waitFor(() => expect(statusOf(open[0].number)).toBe("new"));
-  app.messages.current.value!.action!.onClick();
-  await vi.waitFor(() => expect(app.messages.current.value?.text).toBe(`${open[0].number} is now packed.`));
+  app.messages.current!.action!.onClick();
+  await vi.waitFor(() => expect(app.messages.current?.text).toBe(`${open[0].number} is now packed.`));
   expect(statusOf(open[0].number)).toBe("packed");
 });
 test("a failed list keeps its error and loads again", async () => {

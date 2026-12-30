@@ -48,7 +48,7 @@ export const ViewBar = ({ model, table }: { model: OrdersModel; table: DataTable
   const ready = READY_VIEWS.find(({ view }) => table.isShowing(view));
   const ownShown = own.find((view) => table.isShowing(view));
   Row({ wrap: true, verticalAlignment: Alignment.CenterVertically, modifier: Modifier.fillMaxWidth().css({ gap: "8px" }) }, () => {
-    ChipGroup({ label: "Views", selection: "single", scrollable: true }, () => {
+    ChipGroup({ label: "Views", selectionMode: "single", scrollable: true }, () => {
       for (const { id, name, view } of READY_VIEWS) key(id, () => FilterChip({ label: name, selected: !ownShown && ready?.id === id, onClick: () => table.showView(view), showCheck: false }));
       for (const view of own) key(`own ${view.name}`, () => FilterChip({ label: view.name, selected: ownShown === view, onClick: () => table.showView(view), showCheck: false, leadingIcon: () => Icon(Icons.save, { size: 16 }) }));
     });

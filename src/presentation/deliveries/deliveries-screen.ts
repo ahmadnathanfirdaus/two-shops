@@ -37,7 +37,7 @@ export const DeliveriesScreen = (model: DeliveriesModel): void => {
     }),
     lead: "Drag a delivery to another day, or use the button on it.",
   }, () => {
-    ChipGroup({ label: "How they leave", selection: "single" }, () => {
+    ChipGroup({ label: "How they leave", selectionMode: "single" }, () => {
       FilterChip({ label: "All", selected: method === null, onClick: () => { model.method.value = null; }, showCheck: false });
       for (const id of DELIVERY_METHODS) key(id, () => FilterChip({ label: METHOD_CHOICES[id], selected: method === id, onClick: () => { model.method.value = id; }, showCheck: false }));
     });

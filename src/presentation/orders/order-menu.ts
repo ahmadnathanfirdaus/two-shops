@@ -1,5 +1,5 @@
-import { Icon } from "compose-typescript";
-import { Colors, Divider, DropdownMenuItem, Text } from "compose-typescript/ui";
+import { Modifier, Icon } from "compose-typescript";
+import { Colors, HorizontalDivider, DropdownMenuItem, Text } from "compose-typescript/ui";
 import { copyText } from "compose-typescript/device";
 import { ORDER_STATUSES, canBecome, nextStatus, type Order, type OrderStatus } from "../../domain/order.ts";
 import type { AppModel } from "../app-model.ts";
@@ -29,7 +29,7 @@ export const OrderMenu = ({ order, app, onStatus, onPeek, onClose }: OrderMenuPr
   for (const status of others) {
     DropdownMenuItem({ leadingIcon: () => Icon(Icons[STATUS_ICONS[status]], { size: 20 }), onClick: then(() => onStatus([order], status)) }, () => Text(STATUS_ACTIONS[status]));
   }
-  if (next) Divider();
+  if (next) HorizontalDivider({ modifier: Modifier.margin({ vertical: 8 }) });
   if (onPeek) DropdownMenuItem({ leadingIcon: () => Icon(Icons.note, { size: 20 }), onClick: then(() => onPeek(order.number)) }, () => Text("Quick look"));
   DropdownMenuItem({ leadingIcon: () => Icon(Icons.orders, { size: 20 }), onClick: then(() => navigate(orderHref(order.number))) }, () => Text("Open order"));
   DropdownMenuItem({ leadingIcon: () => Icon(Icons.print, { size: 20 }), onClick: then(() => navigate(slipsHref([order.number]))) }, () => Text("Print slip"));
@@ -37,7 +37,7 @@ export const OrderMenu = ({ order, app, onStatus, onPeek, onClose }: OrderMenuPr
     leadingIcon: () => Icon(Icons.copy, { size: 20 }), onClick: then(() => void copyText(order.number).then(() => app.messages.show(`${order.number} copied.`))),
   }, () => Text("Copy number"));
   if (canBecome(order, "cancelled")) {
-    Divider();
+    HorizontalDivider({ modifier: Modifier.margin({ vertical: 8 }) });
     DropdownMenuItem({ colors: { content: Colors.error, icon: Colors.error }, leadingIcon: () => Icon(Icons.close, { size: 20 }), onClick: then(() => onStatus([order], "cancelled")) }, () => Text(STATUS_ACTIONS.cancelled));
   }
 };

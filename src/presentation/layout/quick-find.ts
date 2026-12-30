@@ -60,7 +60,7 @@ export const QuickFind = (app: AppModel): void => {
   const shown = commands.filter((command) => fits(command.text, words));
 
   SearchBar({
-    label: "Find anything", placeholder: "Find orders, products, pages", clearLabel: "Clear", closeLabel: "Close search", closeOnBack: true,
+    label: "Find anything", placeholder: "Find orders, products, pages", clearLabel: "Clear", closeLabel: "Close search", dismissOnBack: true,
     value: query, onValueChange: model.setQuery, expanded: model.isOpen.value, onExpandedChange: model.setOpen,
     inlineFrom: "md", collapsedToIcon: true, modifier: Modifier.id(FIELD_ID).widthIn({ max: 460 }),
     onSearch: () => {

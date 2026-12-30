@@ -7,7 +7,7 @@ import { signs } from "./presentation/theme/shop-theme.ts";
 
 export default createApp({
   // Every page renders in the browser: what is on it depends on the person and the day.
-  rendering: "app",
+  rendering: "browser",
   pages: import.meta.glob("./presentation/pages/**/*.ts"),
   layout: (page) => {
     const { app } = services();

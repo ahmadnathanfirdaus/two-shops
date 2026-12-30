@@ -1,6 +1,6 @@
 import { DisposableEffect, Icon, Modifier, key, rememberRoute, visibleIn, type Content } from "compose-typescript";
 import {
-  Colors, Divider, LinkButton, NavigationBar, NavigationBarItem, NavigationDrawerItem, NavigationProgress, NavigationRail, NavigationRailItem, PermanentNavigationDrawer,
+  Colors, HorizontalDivider, LinkButton, NavigationBar, NavigationBarItem, NavigationDrawerItem, NavigationProgress, NavigationRail, NavigationRailItem, PermanentNavigationDrawer,
   Scaffold, ScaffoldDefaults, SegmentedButton, SingleChoiceSegmentedButtonRow, SnackbarHost, Text, Tooltip, TopAppBar, Typography,
 } from "compose-typescript/ui";
 import { SHOPS, SHOP_IDS } from "../../domain/shop.ts";
@@ -65,7 +65,7 @@ const Frame = (app: AppModel, page: Content): void => {
       Text(shop.name, { as: "p", style: Typography.title, modifier: Modifier.padding({ horizontal: 12, top: 8 }) });
       Text(`${shop.trade}, ${shop.address}`, { as: "p", style: Typography.bodySmall, color: Colors.muted, modifier: Modifier.padding({ horizontal: 12, bottom: 12 }) });
       for (const place of PLACES) key(place.href, () => NavigationDrawerItem({ label: place.label, href: place.href, selected: isPlaceOf(place, path), icon: () => Icon(Icons[place.icon]) }));
-      Divider({ modifier: Modifier.margin({ vertical: 8 }) });
+      HorizontalDivider({ modifier: Modifier.margin({ vertical: 8 }) });
       NavigationDrawerItem({ label: SETTINGS.label, href: SETTINGS.href, selected: path === SETTINGS.href, icon: () => Icon(Icons.settings) });
     }),
     snackbarHost: () => SnackbarHost(app.messages, { modifier: ScaffoldDefaults.snackbar }),

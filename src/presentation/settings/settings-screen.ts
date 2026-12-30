@@ -84,7 +84,7 @@ const DemoSettings = ({ app, demo }: { app: AppModel; demo: Demo }): void => {
   });
   AlertDialog({
     open: isAsking.value, onDismissRequest: () => { isAsking.value = false; }, title: "Start over?", text: "All changes to orders and products, and your views, are gone then. Settings stay.",
-    confirmLabel: "Start over", dismissLabel: "Cancel", destructive: true, pending: isWorking.value, onConfirm: () => void startOver(),
+    confirmLabel: "Start over", dismissLabel: "Cancel", destructive: true, loading: isWorking.value, onConfirm: () => void startOver(),
   });
 };
 
